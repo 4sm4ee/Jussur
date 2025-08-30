@@ -1,0 +1,240 @@
+/* AddUser.css */
+@font-face {
+    font-family: "Poppins";
+    src: url("Poppins-Bold.ttf"); 
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  .container {
+    min-height: 100vh;
+    background: linear-gradient(to right, #e6f0fa, #fff3d4);
+    padding: 20px;
+  }
+  
+  /* Navigation Bar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 300;
+  }
+  
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e90ff; /* Added to match the design */
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .nav-links a {
+    color: #333;
+    text-decoration: none;
+    position: relative; /* For underline animation */
+    transition: color 0.3s ease; /* Smooth color transition on hover */
+  }
+  
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #1e90ff;
+    bottom: -5px;
+    left: 0;
+    transition: width 0.3s ease; /* Underline animation */
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%; /* Underline expands on hover */
+  }
+  
+  .nav-links a:hover {
+    color: #1e90ff; /* Change color on hover */
+  }
+  
+  .nav-links a.active {
+    font-weight: bold;
+  }
+  
+  /* Form Container with Fade-In and Slide-Up Animation */
+  .form-container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeInSlideUp 0.8s ease-out forwards; /* Added animation */
+  }
+  
+  /* Keyframes for Form Container Animation */
+  @keyframes fadeInSlideUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .form-container h2 {
+    color: #002b5c;
+    margin-bottom: 20px;
+  }
+  
+  /* Form Group */
+  .form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    width: 200px;
+    color: #333;
+    font-weight: bold;
+  }
+  .form-group input,
+  .form-group select {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    background: #f5f5f5; /* Light gray background for better contrast */
+    color: #333; /* Dark text color for readability */
+    transition: background 0.3s ease, transform 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+  }
+  .form-group select {
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333' width='18px' height='18px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E"); /* Dark dropdown arrow */
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+  .form-group input:hover,
+  .form-group select:hover {
+    transform: scale(1.02); /* Slight scale on hover */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #1e90ff; /* Blue border on focus */
+    box-shadow: 0 0 5px rgba(30, 144, 255, 0.3); /* Glow effect on focus */
+  }
+  .form-group input::placeholder {
+    color: #666; /* Darker placeholder color for readability */
+  }
+  .form-group select option {
+    color: #333; /* Dark text color for dropdown options */
+    background: white; /* White background for dropdown options */
+  }
+  /* Submit Button with Hover Animation */
+  button {
+    padding: 10px 20px;
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Added for hover animation */
+  }
+  
+  button:hover {
+    background-color: #187bcd;
+    transform: scale(1.05); /* Slight scale on hover */
+  }
+  
+  button:active {
+    transform: scale(0.98); /* Slight scale down on click */
+  }
+  /* Firefox-specific fix for select options */
+@-moz-document url-prefix() {
+  .form-group select {
+    color: #333;
+  }
+  .form-group select option {
+    color: #333;
+    background: white;
+  }
+}
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px; /* Reduce padding for smaller screens */
+  }
+
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column; /* Stack logo and nav links vertically */
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-direction: column; /* Stack nav links vertically */
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 16px; /* Slightly smaller font size */
+  }
+
+  .logo {
+    width: 120px; /* Reduce logo size for smaller screens */
+  }
+
+  .form-container {
+    padding: 20px; /* Reduce padding */
+    max-width: 100%; /* Allow form to take full width */
+  }
+
+  .form-container h2 {
+    font-size: 24px; /* Smaller heading */
+  }
+
+  .form-group {
+    gap: 3px; /* Reduce gap between label and input */
+  }
+
+  .form-group label {
+    font-size: 14px; /* Smaller label font size */
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 14px; /* Smaller input/select font size */
+    padding: 8px; /* Reduce padding for inputs */
+  }
+
+  .form-group select {
+    padding-right: 25px; /* Adjust padding for custom arrow */
+  }
+
+  button {
+    font-size: 14px; /* Smaller button font size */
+    padding: 10px; /* Reduce button padding */
+  }
+}

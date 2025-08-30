@@ -1,0 +1,143 @@
+/* YouthStats.css */
+@font-face {
+  font-family: "Poppins";
+  src: url("Poppins-Bold.ttf"); /* Ensure the file path is correct */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Container */
+.youth-stats-container {
+  min-height: 100vh;
+  background: linear-gradient(to right, #e6f0fa, #fff3d4); /* Same gradient as other pages */
+  padding: 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e90ff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #333;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background-color: #1e90ff;
+  bottom: -5px;
+  left: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #1e90ff;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+}
+
+/* Stats Container with Animation */
+.stats-container {
+  max-width: 600px; /* Adjust as needed */
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeInSlideUp 0.8s ease-out forwards; /* Fade-in and slide-up animation */
+}
+
+/* Keyframes for Stats Animation */
+@keyframes fadeInSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stats-container h2 {
+  color: #002b5c; /* Same color as other pages */
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  font-size: 18px;
+  color: #002b5c; /* Match the heading color */
+  padding: 20px;
+  animation: pulse 1.5s infinite ease-in-out; /* Add a pulsing animation */
+}
+
+/* Keyframes for Loading Animation */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Stats List */
+.stats-list {
+  list-style: none;
+  padding: 0;
+}
+
+.stats-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Animation for hover */
+}
+
+.stats-list li:last-child {
+  border-bottom: none; /* Remove border from the last item */
+}
+
+.stats-list li:hover {
+  background-color: #f0f8ff; /* Light blue on hover */
+  transform: scale(1.02); /* Slight scale on hover */
+}
